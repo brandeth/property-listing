@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #16a34a;
+  --color-primary-dark: #15803d;
+  --color-sage: #f0f7f2;
+  --color-surface: #f8faf9;
+  --color-text: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e2e8f0;
+  --color-white: #ffffff;
+  --font-sans: "Aptos", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-white);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-white);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+::selection {
+  background: rgba(22, 163, 74, 0.18);
+  color: var(--color-text);
+}
+
+a,
+button,
+input,
+textarea {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(22, 163, 74, 0.4);
+  outline-offset: 2px;
+}
+
+.rounded-4 {
+  border-radius: 1rem;
+}
+
+.section-shell {
+  position: relative;
+  padding-block: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    padding-block: 3rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .section-shell {
+    padding-block: 4rem;
+  }
+}
