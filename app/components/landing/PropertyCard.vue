@@ -7,7 +7,11 @@ defineProps<{
 </script>
 
 <template>
-  <article class="group h-full transition duration-300 hover:-translate-y-1">
+  <NuxtLink
+    :to="`/properties/${property.slug}`"
+    :aria-label="`View details for ${property.title}`"
+    class="group block h-full transition duration-300 hover:-translate-y-1"
+  >
     <div class="relative overflow-hidden rounded-4">
       <img
         :src="property.imageSrc"
@@ -49,7 +53,7 @@ defineProps<{
       >
         <li
           v-for="stat in property.stats"
-          :key="`${property.title}-${stat.icon}-${stat.value}`"
+          :key="`${property.slug}-${stat.icon}-${stat.value}`"
           class="flex items-center gap-2"
         >
           <svg
@@ -120,5 +124,5 @@ defineProps<{
         </li>
       </ul>
     </div>
-  </article>
+  </NuxtLink>
 </template>

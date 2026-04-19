@@ -1,3 +1,4 @@
+@import "leaflet/dist/leaflet.css";
 @import "tailwindcss";
 
 :root {
@@ -68,6 +69,31 @@ textarea:focus-visible {
 .section-shell {
   position: relative;
   padding-block: 2.5rem;
+}
+
+.property-leaflet-map {
+  background:
+    radial-gradient(circle at top, rgba(22, 163, 74, 0.14), transparent 52%),
+    linear-gradient(180deg, #eef8f1 0%, #f8fbf9 100%);
+}
+
+.property-leaflet-map .leaflet-control-attribution,
+.property-leaflet-map .leaflet-popup-content-wrapper,
+.property-leaflet-map .leaflet-popup-tip {
+  font-family: var(--font-sans);
+}
+
+.property-leaflet-map .leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.property-leaflet-map .leaflet-popup-content {
+  margin: 0.8rem 0.95rem;
+  color: var(--color-text);
+}
+
+.property-leaflet-map a {
+  color: var(--color-primary-dark);
 }
 
 @media (min-width: 768px) {

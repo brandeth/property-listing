@@ -1,30 +1,45 @@
-import morningLightSuiteImage from "../assets/images/morning-light-suite.png";
-import parklaneGardenResidenceImage from "../assets/images/parklane-garden-residence.png";
-import skylineLivingLoftImage from "../assets/images/skyline-living-loft.png";
-import southwoodsCourtyardHouseImage from "../assets/images/southwoods-courtyard-house.png";
-import tagaytayMaisonImage from "../assets/images/tagaytay-maison.png";
-import seafrontAtelierImage from "../assets/images/the-seafront-atelier.png";
+import {
+  featuredHeroPropertyDetail,
+  portfolioPropertyDetails,
+  recommendedPropertyDetails,
+} from "./property-details";
 
-import type { PropertyListing } from "../types/property";
+import type {
+  PropertyDetail,
+  PropertyListing,
+  PropertyStat,
+} from "../types/property";
+
+function toLandingStats(stats: PropertyDetail["stats"]): PropertyStat[] {
+  return stats.map((stat) => ({
+    label:
+      stat.icon === "bed"
+        ? "Bedrooms"
+        : stat.icon === "bath"
+          ? "Bathrooms"
+          : /sqm/i.test(stat.label)
+            ? "sqm Lot Area"
+            : /sq\s*ft/i.test(stat.label) || /sqft/i.test(stat.label)
+              ? "sq ft Floor Area"
+              : stat.label,
+    value: stat.value,
+  }));
+}
 
 export const featuredProperty: PropertyListing = {
-  badge: "For Sale",
-  title: "Modern 4‑Bedroom House in Manila Southwoods",
-  location: "Manila Southwoods, Carmona, Cavite",
-  price: "₱19,800,000",
-  brochureHref: "/documents/southwoods-property-brochure.pdf",
-  description:
-    "A thoughtfully designed 4-bedroom residence that blends tropical warmth, clean modern lines, and everyday family comfort in one of the South’s most desirable addresses.",
-  overview:
-    "Experience modern living in this thoughtfully designed 4-bedroom home located in the prestigious Manila Southwoods community. This brand-new property offers a perfect blend of comfort, style, and functionality, ideal for families looking for a secure and serene environment.",
-  heroImage: "/images/property/hero-house.png",
-  heroImageAlt:
-    "Front exterior of a modern tropical house in Manila Southwoods",
-  stats: [
-    { label: "Bedrooms", value: "4" },
-    { label: "Bathrooms", value: "3" },
-    { label: "sqm Lot Area", value: "240" },
-  ],
+  detailSlug: featuredHeroPropertyDetail.slug,
+  badge: featuredHeroPropertyDetail.badge ?? "For Sale",
+  title: featuredHeroPropertyDetail.title,
+  location: featuredHeroPropertyDetail.location,
+  price: featuredHeroPropertyDetail.price,
+  brochureHref:
+    featuredHeroPropertyDetail.brochureHref ??
+    "/documents/southwoods-property-brochure.pdf",
+  description: featuredHeroPropertyDetail.summary,
+  overview: featuredHeroPropertyDetail.overview,
+  heroImage: featuredHeroPropertyDetail.imageSrc,
+  heroImageAlt: featuredHeroPropertyDetail.imageAlt,
+  stats: toLandingStats(featuredHeroPropertyDetail.stats),
   services: [
     {
       title: "Buy a home",
@@ -54,143 +69,8 @@ export const featuredProperty: PropertyListing = {
       theme: "sand",
     },
   ],
-  portfolioCards: [
-    {
-      title: "The Ayala Glass House",
-      location: "Ayala Alabang, Muntinlupa",
-      price: "$8,450,000",
-      imageSrc: "/images/property/hero-house.png",
-      imageAlt:
-        "Contemporary residence with a broad pool terrace in Ayala Alabang",
-      badge: "New Listing",
-      imagePosition: "center center",
-      stats: [
-        { label: "Beds", value: "6", icon: "bed" },
-        { label: "Baths", value: "8", icon: "bath" },
-        { label: "sqft", value: "12,400", icon: "area" },
-      ],
-    },
-    {
-      title: "Tagaytay Maison",
-      location: "Tagaytay Highlands, Cavite",
-      price: "$12,200,000",
-      imageSrc: tagaytayMaisonImage,
-      imageAlt:
-        "Refined landscaped approach framed by mature greenery in Tagaytay",
-      imagePosition: "center center",
-      stats: [
-        { label: "Beds", value: "5", icon: "bed" },
-        { label: "Baths", value: "6", icon: "bath" },
-        { label: "sqft", value: "9,800", icon: "area" },
-      ],
-    },
-    {
-      title: "The Seafront Atelier",
-      location: "Punta Fuego, Batangas",
-      price: "$6,900,000",
-      imageSrc: seafrontAtelierImage,
-      imageAlt:
-        "Luxury seafront villa with an infinity pool at sunset in Punta Fuego, Batangas",
-      imagePosition: "54% center",
-      stats: [
-        { label: "Beds", value: "3", icon: "bed" },
-        { label: "Baths", value: "4", icon: "bath" },
-        { label: "sqft", value: "4,500", icon: "area" },
-      ],
-    },
-  ],
-  recommendedProperties: [
-    {
-      title: "Southwoods Courtyard House",
-      location: "Manila Southwoods, Carmona, Cavite",
-      price: "₱19,800,000",
-      imageSrc: southwoodsCourtyardHouseImage,
-      imageAlt:
-        "Modern courtyard residence with a warm exterior in Manila Southwoods",
-      badge: "Featured",
-      imagePosition: "center center",
-      stats: [
-        { label: "Beds", value: "4", icon: "bed" },
-        { label: "Baths", value: "3", icon: "bath" },
-        { label: "sqft", value: "2,580", icon: "area" },
-      ],
-    },
-    {
-      title: "Tagaytay Ridge Maison",
-      location: "Tagaytay Highlands, Cavite",
-      price: "₱68,000,000",
-      imageSrc: tagaytayMaisonImage,
-      imageAlt:
-        "Landscaped modern residence surrounded by greenery in Tagaytay Highlands",
-      badge: "Weekend Escape",
-      imagePosition: "center center",
-      stats: [
-        { label: "Beds", value: "5", icon: "bed" },
-        { label: "Baths", value: "6", icon: "bath" },
-        { label: "sqft", value: "5,920", icon: "area" },
-      ],
-    },
-    {
-      title: "Seafront Atelier Villa",
-      location: "Punta Fuego, Batangas",
-      price: "₱39,500,000",
-      imageSrc: seafrontAtelierImage,
-      imageAlt:
-        "Luxury seafront home with an infinity pool overlooking the ocean",
-      badge: "Coastal Living",
-      imagePosition: "54% center",
-      stats: [
-        { label: "Beds", value: "3", icon: "bed" },
-        { label: "Baths", value: "4", icon: "bath" },
-        { label: "sqft", value: "4,500", icon: "area" },
-      ],
-    },
-    {
-      title: "Parklane Garden Residence",
-      location: "Nuvali, Laguna",
-      price: "₱16,400,000",
-      imageSrc: parklaneGardenResidenceImage,
-      imageAlt:
-        "Private landscaped garden and arrival court at a family residence",
-      badge: "Family Pick",
-      imagePosition: "center center",
-      stats: [
-        { label: "Beds", value: "4", icon: "bed" },
-        { label: "Baths", value: "3", icon: "bath" },
-        { label: "sqft", value: "2,310", icon: "area" },
-      ],
-    },
-    {
-      title: "Skyline Living Loft",
-      location: "Bonifacio Global City, Taguig",
-      price: "₱12,600,000",
-      imageSrc: skylineLivingLoftImage,
-      imageAlt:
-        "Airy loft-style living area with expansive windows and refined seating",
-      badge: "City Ready",
-      imagePosition: "center center",
-      stats: [
-        { label: "Beds", value: "2", icon: "bed" },
-        { label: "Baths", value: "2", icon: "bath" },
-        { label: "sqft", value: "1,420", icon: "area" },
-      ],
-    },
-    {
-      title: "Morning Light Suite",
-      location: "Liliw, Laguna",
-      price: "₱14,900,000",
-      imageSrc: morningLightSuiteImage,
-      imageAlt:
-        "Quiet bedroom suite with balcony access and soft contemporary finishes",
-      badge: "Private Retreat",
-      imagePosition: "center center",
-      stats: [
-        { label: "Beds", value: "3", icon: "bed" },
-        { label: "Baths", value: "2", icon: "bath" },
-        { label: "sqft", value: "1,860", icon: "area" },
-      ],
-    },
-  ],
+  portfolioCards: portfolioPropertyDetails,
+  recommendedProperties: recommendedPropertyDetails,
   highlightIntro: "Comfort-first spaces and key community perks.",
   homeFeatures: [
     {
@@ -269,7 +149,7 @@ export const featuredProperty: PropertyListing = {
     phone: "+63 917 123 4567",
     email: "realtor.delacruz@gmail.com",
   },
-  ctaPrimary: "Schedule a Viewing",
+  ctaPrimary: "View Property Details",
   ctaSecondary: "Download Brochure",
   formMessage:
     "Hello, I would like to learn more about your buying, selling, or rental services, and I am also interested in the Modern 4-Bedroom House in Manila Southwoods.",

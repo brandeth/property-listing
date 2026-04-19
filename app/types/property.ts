@@ -30,6 +30,7 @@ export interface PropertyCardStat {
 }
 
 export interface PropertyCardDetails {
+  slug: string;
   title: string;
   location: string;
   price: string;
@@ -38,6 +39,45 @@ export interface PropertyCardDetails {
   badge?: string;
   imagePosition?: string;
   stats: PropertyCardStat[];
+}
+
+export interface PropertyGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+  imagePosition?: string;
+}
+
+export interface PropertyEssentialItem {
+  label: string;
+  value: string;
+}
+
+export interface PropertyMapCoordinates {
+  lat: number;
+  lng: number;
+  zoom?: number;
+}
+
+export interface PropertyMapContent {
+  title: string;
+  address: string;
+  description: string;
+  directionsHref: string;
+  coordinates: PropertyMapCoordinates;
+  nearbyPlaces: string[];
+}
+
+export interface PropertyDetail extends PropertyCardDetails {
+  summary: string;
+  essentials: PropertyEssentialItem[];
+  overview: string;
+  storyParagraphs: string[];
+  gallery: PropertyGalleryItem[];
+  highlights: string[];
+  map: PropertyMapContent;
+  brochureHref?: string;
+  inquiryMessage: string;
 }
 
 export type HomeFeatureIcon =
@@ -72,6 +112,7 @@ export interface ContactInfo {
 }
 
 export interface PropertyListing {
+  detailSlug: string;
   badge: string;
   title: string;
   location: string;

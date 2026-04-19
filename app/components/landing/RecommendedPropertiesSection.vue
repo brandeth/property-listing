@@ -54,11 +54,7 @@ defineProps<{
       </div>
 
       <div class="mt-8 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
-        <PropertyCard
-          v-for="card in cards"
-          :key="`recommended-${card.title}`"
-          :property="card"
-        />
+        <PropertyCard v-for="card in cards" :key="card.slug" :property="card" />
       </div>
     </div>
   </section>

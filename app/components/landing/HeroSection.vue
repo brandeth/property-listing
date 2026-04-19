@@ -70,12 +70,12 @@ defineProps<{
             <PropertyStats :stats="property.stats" class="mt-6" />
 
             <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#inquiry"
+              <NuxtLink
+                :to="`/properties/${property.detailSlug}`"
                 class="inline-flex items-center justify-center rounded-xl bg-(--color-primary) px-5 py-3 text-sm font-semibold text-white shadow-[0_12px_24px_rgba(22,163,74,0.16)] hover:bg-(--color-primary-dark)"
               >
                 {{ property.ctaPrimary }}
-              </a>
+              </NuxtLink>
               <a
                 :href="property.brochureHref"
                 download

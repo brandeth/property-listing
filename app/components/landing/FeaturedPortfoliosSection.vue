@@ -60,7 +60,7 @@ defineProps<{
         <div class="mt-8 grid gap-6 lg:grid-cols-3">
           <PropertyCard
             v-for="card in cards"
-            :key="card.title"
+            :key="card.slug"
             :property="card"
           />
         </div>

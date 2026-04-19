@@ -1,20 +1,23 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from "vue";
+import { computed, reactive, ref, watch } from "vue";
 
 import type { ContactInfo } from "../../types/property";
 
 interface Props {
   contact: ContactInfo;
   defaultMessage: string;
+  prefillMessage?: boolean;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), {
+  prefillMessage: false,
+});
 
 const form = reactive({
   fullName: "",
   phoneNumber: "",
   emailAddress: "",
-  message: "",
+  message: props.prefillMessage ? props.defaultMessage : "",
 });
 
 const errors = reactive({
@@ -30,6 +33,26 @@ const phoneHref = computed(
   () => `tel:${props.contact.phone.replace(/\s+/g, "")}`,
 );
 const emailHref = computed(() => `mailto:${props.contact.email}`);
+const messagePlaceholder = computed(() =>
+  props.prefillMessage
+    ? "Add your preferred schedule, financing questions, or viewing notes."
+    : props.defaultMessage,
+);
+
+function resetForm() {
+  form.fullName = "";
+  form.phoneNumber = "";
+  form.emailAddress = "";
+  form.message = props.prefillMessage ? props.defaultMessage : "";
+}
+
+watch(
+  () => [props.defaultMessage, props.prefillMessage] as const,
+  ([defaultMessage, prefillMessage]) => {
+    form.message = prefillMessage ? defaultMessage : "";
+    isSubmitted.value = false;
+  },
+);
 
 function validateEmail(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -63,17 +86,14 @@ function handleSubmit() {
   }
 
   isSubmitted.value = true;
-  form.fullName = "";
-  form.phoneNumber = "";
-  form.emailAddress = "";
-  form.message = "";
+  resetForm();
 }
 </script>
 
 <template>
   <div
     id="inquiry"
-    class="rounded-[1.75rem] bg-[#f3faf5] p-6 shadow-[0_14px_40px_rgba(15,23,42,0.05)] ring-1 ring-[#e3ede5] sm:p-8"
+    class="scroll-mt-40 rounded-[1.75rem] bg-[#f3faf5] p-6 shadow-[0_14px_40px_rgba(15,23,42,0.05)] ring-1 ring-[#e3ede5] sm:p-8"
   >
     <p
       class="text-sm font-bold uppercase tracking-[0.08em] text-(--color-primary-dark)"
@@ -160,7 +180,7 @@ function handleSubmit() {
           id="message"
           v-model="form.message"
           rows="4"
-          :placeholder="defaultMessage"
+          :placeholder="messagePlaceholder"
           class="w-full rounded-lg border border-[#d9e5dd] bg-white px-4 py-3 text-sm text-(--color-text) outline-none focus:border-(--color-primary)"
           :aria-invalid="Boolean(errors.message)"
           :aria-describedby="errors.message ? 'message-error' : undefined"
