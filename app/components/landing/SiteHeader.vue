@@ -69,7 +69,7 @@ function resolveHref(href: string) {
         <span class="leading-tight">
           <span
             class="block text-lg font-black tracking-tight text-(--color-text) sm:text-xl"
-            >SOUTHWOODS</span
+            >SOUTHWOOD</span
           >
           <span
             class="block text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-(--color-primary)"
